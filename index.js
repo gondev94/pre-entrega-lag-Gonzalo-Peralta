@@ -9,6 +9,10 @@ let [, , method, resource] = process.argv;
 method = method.toUpperCase();
 resource = resource.toLowerCase();
 
+if (method === "POST" && resource === "products") {
+    
+}
+
 if (method === "GET" && resource.startsWith("products/")) {
   // const params = resource.split("/");
   let id = resource.split("/")[1];
@@ -18,12 +22,12 @@ if (method === "GET" && resource.startsWith("products/")) {
     console.log("Invalid product ID");
   }
 
-  fetch("https://fakestoreapi.com/products/1" + id)
+  fetch("https://fakestoreapi.com/products/" + id)
     .then((response) => response.json())
     .then((data) => console.log(data));
 }
 
-if (method === "GET" && resource === "products") {
+if (method == "GET" && resource === "products") {
   console.log("You requested the list of products");
   // fetch('https://fakestoreapi.com/products')
   //     .then((response)=> response.json())
