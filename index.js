@@ -11,10 +11,16 @@ resource = resource.toLowerCase();
 
 if (method === "GET" && resource.startsWith("products/")) {
   // const params = resource.split("/");
-  const id = resource.split("/")[1];
+  let id = resource.split("/")[1];
   id = parseInt(id);
-  if (typeof id != "number" && id < 1) {
+
+  if (isNaN(id) || id <= 0) {
+    console.log("Invalid product ID");
   }
+
+  fetch("https://fakestoreapi.com/products/1" + id)
+    .then((response) => response.json())
+    .then((data) => console.log(data));
 }
 
 if (method === "GET" && resource === "products") {
